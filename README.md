@@ -2,6 +2,9 @@
 
 **Version 2.0.0** · A countdown timer node for Node-RED with start, stop, pause, preload and live adjustment of the remaining time.
 
+![Countdown-3000 node settings](images/flow-basic.png)
+
+
 Based on [node-red-contrib-countdown-2](https://github.com/marc-gist/node-red-contrib-countdown) by Marc, with bug fixes and enhancements by linker3000 (Nigel Kendrick). MIT licence. Provided as is, with no warranty: use at your own risk and test it for your own use case (see [Disclaimer](#disclaimer)).
 
 ---
