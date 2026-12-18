@@ -45,6 +45,12 @@
   </div>
 
   <div class="form-row">
+    <label for="node-input-startUsesSetValue">&nbsp;</label>
+    <input style="display:inline-block; width:15px; vertical-align:top;" type="checkbox" id="node-input-startUsesSetValue">
+    <span style="display:inline-block; width:70%">Start and restart use the last set value (instead of the Countdown value)</span>&nbsp;
+  </div>
+
+  <div class="form-row">
       <label for="node-input-name"><i class="fa fa-tag"></i> <span data-i18n="node-red:common.label.name"></span></label>
       <input type="text" id="node-input-name" data-i18n="[placeholder]node-red:common.label.name">
   </div>
@@ -52,142 +58,107 @@
 </script>
 
 <script type="text/x-red" data-help-name="countdown">
-<p>
-  Countdown-3000 - A simple countdown node. It starts countdown on any input. The countdown timer can be stopped immediately or can be reloaded with a 
-  new counter value while it running.
-</p>
+<p>A countdown timer. Start it with a start command, stop it with a stop command, and pause, preload or
+   change the remaining time with control messages. Counts in seconds, or minutes if configured.</p>
 
-  <h3>Input</h3>
-
-  <h4>Starting the timer</h4>
-  <dl class="message-properties">
-      <dt>payload
-          <span class="property-type"></span>
-      </dt>
-      <dd>any <code>msg.payload</code> that does not stop the timer or reload the timer starts the timer.</dd>
-  </dl>
-
-
- <h4>Starting the timer (formal values - see above too)</h4>
-    <dl class="message-properties">
-        <dt>payload
-            <span class="property-type">boolean | number</span>
-        </dt>
-        <dd>if <code>true</code> or <code>1</code> or <code>start</code> or <code>on</code>: Immediately starts the timer and sends output as per configuration </dd>
-    </dl>
- 
-  <h4>Stopping the timer</h4>
-    <dl class="message-properties">
-        <dt>payload
-            <span class="property-type">boolean | number</span>
-        </dt>
-        <dd>if <code>false</code> or <code>0</code> or <code>stop</code> or <code>off</code>: Immediately stops the timer and sends output as per configuration </dd>
-    </dl>
-    
-  <h4><B>Cancelling or reloading the timer and alternative stop and start methods</B></h4>
-    <P>For all the commands below, the message topic is set to <code><B>control</B></code>. Values are NOT case sensitive.<br /></P>
-    <dl class="message-properties">
-		<dt>payload
-            <span class="property-type">string</span>
-        </dt>
-        <dd>Payload = <code>cancel</code>: Timer is stopped and <b>NO</b> output is sent.</dd>
-    </dl>
-
-  <dl class="message-properties">
-		<dt>payload
-            <span class="property-type">string</span>
-        </dt>
-        <dd>Payload = <code>reset</code>: Timer restarts using the default (GUI) timer value.</dd>
-    </dl>
-
- <dl class="message-properties">
-		<dt>payload
-            <span class="property-type">string</span>
-        </dt>
-        <dd>Payload = <code>preload</code>: Timer restarts using the currently set count value.<br /><br /></dd>
-        <P>The 'preload' command will restart a count at the current set value provided the<br /> 
-           value is not zero and the count is NOT currently running.<br /></P>
-    </dl>
-
+<h3>Inputs</h3>
+<h4>Standard messages (any topic except <code>control</code>)</h4>
 <dl class="message-properties">
-		<dt>payload
-            <span class="property-type">string</span>
-        </dt>
-        <dd>Payload = <code>pause</code>: Timer countdown is paused.<br /><br /></dd>
-        <P>While the timer is paused, the node will still output the current<br /> 
-           (paused) countdown value every second.<br /></P>
-    </dl>
+    <dt>payload <span class="property-type">boolean | number | string</span></dt>
+    <dd>
+      <code>true</code>, <code>1</code>, <code>"1"</code>, <code>"on"</code>, <code>"start"</code>: start the countdown from
+      the configured value (restarts it if already running or paused) and send the <i>Timer On payload</i>.
+      With <i>Start and restart use the last set value</i> ticked, it starts from the last value set by a control
+      message instead.<br>
+      <code>false</code>, <code>0</code>, <code>"0"</code>, <code>"off"</code>, <code>"stop"</code>: stop immediately and send
+      the <i>Timer Off payload</i> (sent even if the timer was not running).<br>
+      Anything else is ignored while stopped. While running it restarts the count (from the same value a start command
+      would use) only if <i>Restart countdown if message is received while running</i> is ticked.<br>
+      Text is not case sensitive.
+    </dd>
+    <dt>topic <span class="property-type">string</span></dt>
+    <dd>Remembered and used on both outputs (see <i>Topics</i>).</dd>
+</dl>
 
-  <h4><B>Reloading the timer</B></h4>
-    <P>The timer can be loaded with a new value at any time as below. To override the GUI set<br />
-       value, stop or cancel the counter, set a new value and then start the counter with the 'preload' command.<br /></P>
-    <dl class="message-properties">
-        <dt>payload
-            <span class="property-type">number | string</span>
-        </dt>
-        <dd>
-          if <code>Number</code>: reloads the timer with the desired <code>msg.payload</code> value.<br />
-          if <code>Negative integer</code>: Timer will subtract the <code>msg.payload</code> value from the current countdown.<br />
-          if <code>Signed string</code>: timer will add or subtract the <code>msg.payload</code> value from the current countdown.<br />
-          if <code>Positive or negative number with fraction</code>: timer will add or subtract the <code>msg.payload</code><br >
-          whole number part from the current countdown. Examples: -10.1, 12.2, "-3.4", "11.2"<br /><br /></dd>
-          <p>Numbers can be input as integers, numbers with fractional parts or strings in number format. The<br />
-             only exception is integers with a positive sign (eg: +12), where the sign is ignored.<br />
-             If you want to add a positive value to the count, make it a fraction or a string - eg: 12.1 or "+12".<br /><br />
-             If any adjustment makes the count value less than zero, the count ends.</p>
-        <dt>topic <span class="property-type">integer|fraction|string</span></dt>
-        <dd>set to <code>control</code>.</dd>
-    </dl>
+<h4>Control messages (<code>msg.topic</code> = <code>control</code>)</h4>
+<dl class="message-properties">
+    <dt>payload <span class="property-type">string</span></dt>
+    <dd>
+      <code>cancel</code>: stop with <b>no</b> output 1 message; output 2 sends <code>0 sec</code> with <code>msg.cancelled = true</code>.<br>
+      <code>reset</code>: start again from the configured value (always, whatever the other settings).<br>
+      <code>pause</code>: pause / resume (toggle). While paused, output 2 repeats the paused value every second.
+      Ignored if the timer is not running.<br>
+      <code>preload</code>: if stopped, start from the last value set by a control message (or the configured value).
+      Can be repeated. Ignored if running.<br>
+      Not case sensitive.
+    </dd>
+    <dt>payload <span class="property-type">number | string</span></dt>
+    <dd>
+      Positive whole number with no sign (<code>90</code>, <code>"90"</code>): <b>set</b> the time to that value.<br>
+      Signed string (<code>"+30"</code>, <code>"-10"</code>), negative number (<code>-10</code>) or a number with a
+      fraction (<code>12.5</code>, <code>"-3.9"</code>): <b>add / subtract</b> the whole-number part.<br>
+      A <i>number</i> written <code>+12</code> is just 12, so it sets rather than adds; send <code>"+12"</code> or
+      <code>12.1</code> to add.<br>
+      <code>0</code>, or any change that takes the time to zero or below, stops a running timer with the normal stop output.<br>
+      While running, the change is applied only if <i>Set time to new duration…</i> is ticked (a paused timer resumes).
+      While stopped, the timer starts at the new value if <i>Start countdown if control message…</i> is ticked;
+      otherwise the value is stored for <code>preload</code>.
+    </dd>
+</dl>
 
-  <h3>Outputs</h3>
-    <ol class="node-ports">
-        <li>Primary output
-            <dl class="message-properties">
-                <dt>payload <span class="property-type"></span></dt>
-                <dd>Configurable output <code>msg</code> at the countdown start/stop.</dd>
-            </dl>
-        </li>
-        <li>Second output
-            <dl class="message-properties">
-                <dt>payload <span class="property-type">number</span></dt>
-                <dd>Outputs the remaining time scaled to seconds or minutes depending on the node's setting in the GUI.<br >
-                Also outputs <code>true</code> when the counter starts and <code>false</code> when the counter reaches zero.<br /><br />
-                The first counter numeric value is output 1 second after the count starts, so if the node is set to count from<br />
-                25 seconds, the first output is 24. The last counter output is 0.<br /></dd>
-            </dl>
-        </li>
-    </ol>
+<h3>Outputs</h3>
+<ol class="node-ports">
+    <li>Start / stop
+        <dl class="message-properties">
+            <dt>payload <span class="property-type">any</span></dt>
+            <dd>The <i>Timer On payload</i> when the countdown starts, the <i>Timer Off payload</i> when it ends or is
+                stopped. Either can be set to <i>Nothing</i>.</dd>
+        </dl>
+    </li>
+    <li>Remaining time
+        <dl class="message-properties">
+            <dt>payload <span class="property-type">string</span></dt>
+            <dd>The remaining time as text: <code>"42 sec"</code> or <code>"4:05 min"</code>, with <code>" paused"</code>
+                added while paused. The full starting value is sent as soon as the count starts, then each time the
+                value changes (once a second). The final message is <code>"0 sec"</code> / <code>"0:00 min"</code>.</dd>
+            <dt>cancelled <span class="property-type">boolean</span></dt>
+            <dd>On the final message only: <code>true</code> if stopped by <code>cancel</code>, otherwise <code>false</code>.
+                Also sent as <code>cancled</code> for compatibility with 1.x flows.</dd>
+        </dl>
+    </li>
+</ol>
 
+<h3>Details</h3>
+<h4>Topics</h4>
+<p>The node remembers the topic of the most recent standard (non-control) message. If the <i>Topic</i> field is
+   blank, that topic is used on both outputs. If the field contains <code>{{topic}}</code>, it is replaced by the
+   remembered topic, e.g. <code>pool/{{topic}}/timer</code>. Any other text is used as is.</p>
+<h4>Start and restart use the last set value</h4>
+<p>Off by default: start commands use the configured <i>Countdown</i> value, and a value set by a control message is
+   only used by <code>preload</code>. When ticked, start commands and restart-while-running use the last value set by
+   a control message (for example, <code>set 20</code> then <code>start</code> runs for 20). <code>reset</code> still uses
+   the configured value, and the configured value is used if the set value is 0. Note that a relative change sent
+   while running (e.g. <code>"+5"</code>) also updates the set value.</p>
+<h4>Timer Off payload from a message property</h4>
+<p>With type <code>msg.</code>, enter a property path such as <code>reason</code> or <code>payload.reason</code>. The most
+   recent value of that property seen on an incoming message is sent when the timer stops. Messages without it are
+   ignored. If no message has had the property, the property name is sent and a warning is logged.</p>
+<h4>Accuracy</h4>
+<p>Elapsed time is measured with Node.js's steady clock, so the countdown does not drift on a busy server and is not affected by changes to the system time.</p>
 
-  <h3>Details</h3>
-    <p>
-    <code>node-red-contrib-countdown-3000 </code> starts a countdown timer on a received input
-    <code>msg</code> and decreases the counter value until the countdown timer elapses.
-    The countdown can be stopped at any time.The countdown timer can be set to a new<br />
-    countdown value at any time to restart the timer with a specific value.
-    </p>
-    <p>
-    At the <b>first output</b> the node can emit a <code>msg</code> with an arbitrary <code>msg.payload</code> contents at<br />
-    the start and end of the timer.<br /><br />
-    At the <b>second output</b> the node emits true and false values when the timer starts and ends. During the count, <br />
-    the remaining time is output every second. The outout will be in seconds or minutes according to the related node<br />
-    setting in the GUI.
-    </p>
-    <p>
-    The node's output <code>msg</code> can optionally contain an arbitrary topic string.<br /><br />
-    This code is based on node-red-contrib-countdown-2 V1.4.2 by Marc, with bug fixes and<br />
-    enhancements, while retaining broad compatibility with that version.<br /><br />
-    Released under the MIT licence by linker3000 (Nigel Kendrick https://github.com/linker3000).<br /><br />
-    No warranties, use at your own risk etc.<br />
-    </p>
+<h3>References</h3>
+<ul>
+  <li><a href="https://github.com/linker3000/node-red-contrib-countdown-3000">GitHub</a> - full guide and change log</li>
+</ul>
+<p>Based on node-red-contrib-countdown-2 by Marc. Countdown-3000 by linker3000 (Nigel Kendrick). MIT licence.</p>
 </script>
 
 <script type="text/javascript">
   RED.nodes.registerType('countdown', {
     category: "function",
     color:"#ffaaaa",
-    inputLabels: "Any input starts the timer",
-    outputLabels: ["Countdown start/stop messages", "Remaining time in seconds"],
+    inputLabels: "Start / stop / control",
+    outputLabels: ["Countdown start/stop messages", "Remaining time"],
     defaults: {
       name: { value: "" },
       topic: { value: "" },
@@ -199,6 +170,7 @@
       resetWhileRunning: { value: false },
       setTimeToNewWhileRunning: { value: true },
       startCountdownOnControlMessage: { value: false },
+      startUsesSetValue: { value: false },
       minuteCounter: { value: false }
     },
     inputs: 1,

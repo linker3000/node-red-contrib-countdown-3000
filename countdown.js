@@ -1,324 +1,285 @@
 /*
- Countdown-3000 V1.6.0 26-Dec-2023 by Linker3000
+ Countdown-3000 V2.0.0
 
- Based on node-red-contrib-countdown-2 V1.4.2 by Marc.
+ Based on node-red-contrib-countdown-2 V1.4.2 by Marc. Countdown-3000 by
+ linker3000 (Nigel Kendrick). MIT Licence. No warranties, use at your own risk.
 
- Broad compatibility with the functions of countdown-2.
-
- No warranties, use at your own risk etc..
-
- No formal support.
-
- MIT Licence
-
-Changes:
-
-  V1.6.0: 
-  
-  * Fixed spurious 'true' output sent under some circumstances.
-  * Clarified comments about STOP and START commands.
-
- Original fixes and changes/enhancements from countdown-2:
-
-  - STOP command fully evaluated - payload can be '0', 'off', 'stop', false or 0.
-      -- Not case sensitive.
-  - START command fully evaluated - payload can be '1', 'on', 'start', true or 1.
-      -- Not case sensitive.
-  - Node output and node status messages are in seconds or minutes
-    to match node config.
-  - Countdown goes to zero.
-  - Minor syntax changes and code tidies.
-  - "control" input is now case insensitive and can be a number or
-      string with or without a sign:
-    - If the input is a plain number, the current countdown is set to
-      that number (in minutes or seconds according to node setting).
-    - If the number is a negative integer (eg -10), a string with a plus or
-      minus sign (eg: "+12" or "-12") OR the number is a string or decimal fraction
-      (eg: 10.1 or "10.1" or -10.1 etc) the countdown is increased or decreased by that
-      (truncated) amount (fraction part is discarded). Note that a positive integer
-      input with a sign (eg: +10) is treated by javascript as plain old 10, so you can't
-      use that method to add amounts to the count; use a fraction or make it a
-      string (eg: 30.1 or "+30").
-    - "PAUSE" will pause the countdown. The node will still output its current (paused)
-      value every second. The countdown will resume with the next pause input (in effect,
-      'pause' toggles the counter), or if the countdown value is changed as above.
-      The 'PRELOAD' command will restart a count at the current set value (provided it's
-      not zero and the count is not currently running). This allows a count to be stopped,
-      a new value set and the count started from this value rather than the one set in
-      the node's interface.
-
-    If any action makes the countdown zero or negative, it will be stopped at zero.
-
+ Changes from V1.6.0:
+ - Countdown is measured against Node's monotonic clock (checked every 100 ms)
+   instead of counting 1-second ticks, so it no longer drifts on a busy server
+   (issue #4) and is not affected by system clock changes.
+ - "preload" can be repeated and works after the timer has run out; it starts
+   from the last value set by a control message, or the configured value (#1).
+ - The incoming msg.topic is carried to both outputs, and the Topic field may
+   contain {{topic}} to build a topic from the incoming one (#2).
+ - With "Restart countdown if message is received while running" ticked, a
+   stop command no longer sends a stray Timer On payload before Timer Off.
+ - Pause/resume keeps the remaining time to the millisecond; pause is ignored
+   while the timer is stopped.
+ - Relative adjustments ("+3", -5, 10.1) while stopped are based on the last
+   value set (or the configured value).
+ - Control value 0 stops a running timer.
+ - A numeric control message that starts a stopped timer uses the value sent,
+   not the configured value.
+ - Output 2 sends the full value as soon as the count starts, then a message
+   each time the displayed value changes; while paused, once a second.
+ - Output 2 end message carries msg.cancelled; msg.cancled (old spelling) is
+   also set for compatibility with 1.x flows.
+ - Timer Off payload of type msg.: nested property paths are supported; the
+   most recent value received is kept, and messages without the property are
+   ignored instead of overwriting it.
+ - Uses Node-RED send/done so Complete and Catch nodes work.
+ - New option "Start and restart use the last set value" (off by default):
+   start commands and restart-while-running use the last value set by a
+   control message instead of the configured countdown; reset still uses the
+   configured countdown.
 */
 
 module.exports = function(RED) {
     "use strict";
+
+    var TICK_MS = 100;
+
+    // Monotonic milliseconds: unaffected by system clock changes (NTP
+    // corrections, a Raspberry Pi setting its clock after boot, manual changes).
+    function nowMs() {
+        var t = process.hrtime();
+        return t[0] * 1000 + t[1] / 1e6;
+    }
 
     function countdown(config) {
         RED.nodes.createNode(this, config);
         var node = this;
         node.config = config;
 
-        // Local variables
         var ticker = null;
-        var secs = -1;
-        var timeout = timeRebase(parseInt(node.config.timer));
-        var timeinmins = node.config.minuteCounter;
+        var targetEndTime = null;   // monotonic ms while running
+        var remainingMs = 0;        // authoritative while paused
+        var displayedSecs = -1;     // last value sent on output 2
+        var lastPausedEmit = 0;
+        var timeinmins = !!node.config.minuteCounter;
+        var configSecs = toSecs(parseInt(node.config.timer) || 0);
+        var lastSetSecs = configSecs; // last value set via control message
+        var startUsesSetValue = !!node.config.startUsesSetValue;
+
+        // Value used by start commands and restart-while-running: the configured
+        // countdown, or (option ticked) the last set value if it is above zero.
+        function startSecs() {
+            return (startUsesSetValue && lastSetSecs > 0) ? lastSetSecs : configSecs;
+        }
         var timerPaused = false;
-        var stopMsg = {};
+        var storedTopic = null;
 
-        this.status({
-            fill: "red",
-            shape: "dot",
-            text: "INIT Stopped: " + timerremain(timeRebase(parseInt(node.config.timer)))
-        });
+        // Timer Off payload of type msg.: last value seen on an incoming message
+        var stopProp = String(node.config.payloadTimerStop || "");
+        var stopValue;
+        var haveStopValue = false;
 
-        function timeRebase(timeinsecs) {
-            if (timeinmins) {
-                return (timeinsecs * 60);
-            } else {
-                return timeinsecs;
-            }
+        function toSecs(units) { return timeinmins ? units * 60 : units; }
+
+        // Display string; output 2 adds " paused" while paused, status does not.
+        function fmt(secs, pausedSuffix) {
+            var s = Math.max(0, secs);
+            var display = timeinmins
+                ? Math.floor(s / 60) + ":" + (s % 60).toString().padStart(2, "0") + " min"
+                : s + " sec";
+            if (pausedSuffix && timerPaused) display += " paused";
+            return display;
         }
 
-        function timerremain(secs) {
-            var t = secs;
+        function status(fill, shape, text) { node.status({ fill: fill, shape: shape, text: text }); }
 
-            if (timeinmins) {
-                t = Math.floor(secs / 60) + ":" + (secs % 60).toString().padStart(2, '0');
-            }
+        function running() { return ticker !== null; }
 
-            var ret = t;
-            if (timeinmins) {
-                ret = ret + " min";
-            } else {
-                ret = ret + " sec";
-            }
-            if (timerPaused) {ret = ret + " paused";}
-            return ret;
+        function remainingSecs() {
+            if (timerPaused || !targetEndTime) return Math.ceil(remainingMs / 1000);
+            return Math.max(0, Math.ceil((targetEndTime - nowMs()) / 1000));
         }
 
-        function startTimer(preload) {
-            if (!preload) {
-                timeout = timeRebase(parseInt(node.config.timer));
-                secs = timeout;
+        function isStopCommand(p) {
+            if (p === false || p === 0) return true;
+            var s = String(p).toLowerCase();
+            return s === "off" || s === "stop" || s === "0";
+        }
+        function isStartCommand(p) {
+            if (p === true || p === 1) return true;
+            var s = String(p).toLowerCase();
+            return s === "on" || s === "start" || s === "1";
+        }
+
+        // Configured topic (with {{topic}}, {{ topic }} or {{{topic}}} replaced
+        // by the incoming topic), otherwise the incoming topic itself.
+        function topicFor(incoming) {
+            var inc = (incoming === undefined || incoming === null) ? undefined : incoming;
+            if (node.config.topic && node.config.topic !== "") {
+                return node.config.topic.replace(/\{\{\{?\s*topic\s*\}?\}\}/g, inc === undefined ? "" : String(inc));
             }
+            return inc;
+        }
+
+        function withTopic(msg) {
+            var t = topicFor(storedTopic);
+            if (t !== undefined) msg.topic = t;
+            return msg;
+        }
+
+        function emitRemaining(secs, force) {
+            if (!force && secs === displayedSecs) return;
+            displayedSecs = secs;
+            node.send([null, withTopic({ payload: fmt(secs, true) })]);
+        }
+
+        function startTimer(fromSecs) {
             timerPaused = false;
-
-            // running status message
-            node.status({
-                fill: "green",
-                shape: "dot",
-                text: 'Running:' + timerremain(secs)
-            });
-
-            // Timer Message
-            var msg = {}
-            msg.payload = RED.util.evaluateNodeProperty(node.config.payloadTimerStart, node.config.payloadTimerStartType, node);
-            if (node.config.topic !== '') {
-                msg.topic = node.config.topic;
-            }
-
-            // only send stop msg if type is not equal "send nothing" option
+            remainingMs = Math.max(0, fromSecs) * 1000;
+            targetEndTime = nowMs() + remainingMs;
+            displayedSecs = -1;
+            status("green", "dot", "Running: " + fmt(fromSecs));
             if (node.config.payloadTimerStartType !== "nul") {
+                var msg = withTopic({});
+                msg.payload = RED.util.evaluateNodeProperty(node.config.payloadTimerStart, node.config.payloadTimerStartType, node);
                 node.send([msg, null]);
             }
-
-            if (!ticker) {
-                ticker = setInterval(function() {
-                    node.emit("TIX");
-                }, 1000);
-            }
+            if (!ticker) ticker = setInterval(tick, TICK_MS);
         }
 
-        function stopTimer(output = true) {
-            var tOutMsg = timeout + " sec";
-            if (timeinmins) {
-                tOutMsg = parseInt(node.config.timer) + " min";
-            }
-            node.status({
-                fill: "red",
-                shape: "dot",
-                text: "Stopped: " + tOutMsg
-            });
-
-            // Timer Message
-            var msg = {}
-            var cancel = false;
-            if (output) {
-                if (node.config.payloadTimerStopType === 'msg') {
-                    msg = stopMsg;
-                } else {
-                    msg.payload = RED.util.evaluateNodeProperty(node.config.payloadTimerStop, node.config.payloadTimerStopType, node);
-                }
-                if (node.config.topic !== '') {
-                    msg.topic = node.config.topic;
-                }
-            } else {
-                msg = null;
-                cancel = true;
-            }
-
-            var remainingsecsMsg = {
-                "payload": timerremain(0),
-                "cancled": cancel
-            };
-
-            // only send stop msg if type is not equal "send nothing" option
-            if (node.config.payloadTimerStopType == "nul") {
-                node.send([null, remainingsecsMsg]);
-            } else {
-                node.send([msg, remainingsecsMsg]);
-            }
-
+        function stopTimer(output) {
+            if (output === undefined) output = true;
             endTicker();
+            status("red", "dot", "Stopped: " + (startUsesSetValue ? fmt(startSecs())
+                : (timeinmins ? (parseInt(node.config.timer) || 0) + " min" : configSecs + " sec")));
+
+            var stopOut = null;
+            if (output && node.config.payloadTimerStopType !== "nul") {
+                stopOut = withTopic({});
+                if (node.config.payloadTimerStopType === "msg") {
+                    if (!haveStopValue) {
+                        node.warn("Stop property '" + stopProp + "' was not found on any message; sending the property name");
+                    }
+                    stopOut.payload = haveStopValue ? stopValue : stopProp;
+                } else {
+                    stopOut.payload = RED.util.evaluateNodeProperty(node.config.payloadTimerStop, node.config.payloadTimerStopType, node);
+                }
+            }
+            var remaining = withTopic({ payload: fmt(0, true), cancelled: !output });
+            remaining.cancled = remaining.cancelled; // 1.x spelling, kept for compatibility
+            displayedSecs = 0;
+            node.send([stopOut, remaining]);
         }
 
         function endTicker() {
-            if (ticker) {
-                clearInterval(ticker);
-                ticker = null;
-            }
-
-            secs = -1;
+            if (ticker) { clearInterval(ticker); ticker = null; }
+            targetEndTime = null;
+            remainingMs = 0;
+            timerPaused = false;
         }
 
-        node.on("TIX", function() {
-            if (secs > 1) {
-                if (!timerPaused) {secs--;}
+        function pause() {
+            if (timerPaused || !running()) return;
+            remainingMs = Math.max(0, targetEndTime - nowMs());
+            targetEndTime = null;
+            timerPaused = true;
+            lastPausedEmit = 0;
+            status("yellow", "ring", "Paused: " + fmt(remainingSecs()));
+        }
 
-                var remainingsecsMsg = {
-                    "payload": timerremain(secs)
-                };
-                node.send([null, remainingsecsMsg]);
+        function resume() {
+            if (!timerPaused) return;
+            timerPaused = false;
+            targetEndTime = nowMs() + remainingMs;
+            status("green", "dot", "Running: " + fmt(remainingSecs()));
+        }
 
-                // update Running status message
-                if (!timerPaused) {
-                      node.status({
-                      fill: "green",
-                      shape: "dot",
-                      text: timerremain(secs)
-                   })
-                } else {
-                      node.status({
-                      fill: "yellow",
-                      shape: "ring",
-                      text: "Paused: " + timerremain(secs)
-                   })
-                };
+        function tick() {
+            if (timerPaused) {
+                var now = nowMs();
+                if (now - lastPausedEmit >= 1000) {
+                    lastPausedEmit = now;
+                    emitRemaining(remainingSecs(), true);
+                    status("yellow", "ring", "Paused: " + fmt(remainingSecs()));
+                }
+                return;
+            }
+            if (!targetEndTime) return;
+            var secs = remainingSecs();
+            if (secs <= 0) { stopTimer(true); return; }
+            emitRemaining(secs, false);
+            status("green", "dot", fmt(secs));
+        }
 
-            } else if (secs <= 1) {
-                stopTimer();
-                secs = 0;
+        // Returns {type:'absolute'|'relative', value} in configured units, or null.
+        function parseControlValue(payload) {
+            if (typeof payload !== "number" && typeof payload !== "string") return null;
+            var str = typeof payload === "string" ? payload.trim() : "";
+            if (str === "" && typeof payload === "string") return null;
+            var n = Number(typeof payload === "string" ? str : payload);
+            if (!isFinite(n)) return null;
+            var signed = str.startsWith("+") || str.startsWith("-");
+            if (Number.isInteger(n) && n >= 0 && !signed) return { type: "absolute", value: n };
+            return { type: "relative", value: Math.trunc(n) };
+        }
 
+        function handleControl(payload) {
+            if (typeof payload === "string") {
+                switch (payload.trim().toLowerCase()) {
+                    case "cancel":  stopTimer(false); return;
+                    case "reset":   startTimer(configSecs); return;
+                    case "pause":   if (timerPaused) { resume(); } else { pause(); } return;
+                    case "preload": if (!running() && lastSetSecs > 0) { startTimer(lastSetSecs); } return;
+                }
+            }
+            var parsed = parseControlValue(payload);
+            if (!parsed) return;
+
+            var base = running() ? remainingSecs() : lastSetSecs;
+            var newSecs = parsed.type === "absolute" ? toSecs(parsed.value) : base + toSecs(parsed.value);
+            newSecs = Math.max(0, newSecs);
+            lastSetSecs = newSecs;
+
+            if (running()) {
+                if (!node.config.setTimeToNewWhileRunning) return;
+                if (newSecs <= 0) { stopTimer(true); return; }
+                timerPaused = false;
+                remainingMs = newSecs * 1000;
+                targetEndTime = nowMs() + remainingMs;
+                displayedSecs = -1;
+                status("green", "dot", "Running: " + fmt(newSecs));
             } else {
-                // Do nothing
+                if (node.config.startCountdownOnControlMessage && newSecs > 0) startTimer(newSecs);
+                else status("red", "dot", "Stopped: " + fmt(newSecs));
+            }
+        }
+
+        function handleInput(msg) {
+            if (msg.topic === "control") { handleControl(msg.payload); return; }
+
+            storedTopic = msg.topic;
+
+            if (node.config.payloadTimerStopType === "msg") {
+                var v;
+                try { v = RED.util.getMessageProperty(msg, stopProp); } catch (e) { v = undefined; }
+                if (v !== undefined) { stopValue = v; haveStopValue = true; }
+            }
+
+            if (isStopCommand(msg.payload)) { stopTimer(true); return; }
+            if (isStartCommand(msg.payload) || (running() && node.config.resetWhileRunning)) {
+                startTimer(startSecs());
+            }
+        }
+
+        status("red", "dot", "INIT Stopped: " + fmt(configSecs));
+
+        node.on("input", function(msg, send, done) {
+            try {
+                handleInput(msg);
+                if (done) done();
+            } catch (err) {
+                if (done) done(err); else node.error(err, msg);
             }
         });
 
-        node.on("input", function(msg) {
-            if (msg.topic === "control") {
-
-                if (!isNaN(msg.payload)) { //Strings containing valid number are 'numbers'...
-
-                    var numberValue = 0;
-
-                    if (typeof msg.payload === 'string') {
-                        const cleanedInput = msg.payload.trim();
-                        var signedString = false;
-
-                        if (cleanedInput.startsWith('+') || cleanedInput.startsWith('-')) {
-                            signedString = true;
-                            numberValue = Number(cleanedInput);
-                        }
-
-                    } else { //Input is a true number
-                        numberValue = msg.payload;
-                    }
-
-                    if ((Number.isInteger(+numberValue) && (numberValue > 0)) && !signedString) {
-                        timeout = timeRebase(numberValue);
-                    } else {
-                        timeout = secs + timeRebase(Math.trunc(numberValue));
-                    }
-
-                    //Make sure number is not less than zero...
-                    secs = timeout < 0 ? 0 : timeout;
-                    timerPaused = false;
-
-                    if (ticker) {
-                        // countdown is running
-                        if (node.config.setTimeToNewWhileRunning) {
-                            secs = timeout;
-                            node.status({
-                                fill: "green",
-                                shape: "dot",
-                                text: "Running: " + timerremain(secs)
-                            });
-                        }
-                    } else {
-                        // countdown is stopped
-                        if (node.config.startCountdownOnControlMessage) {
-                            startTimer(false);
-                        } else {
-                            node.status({
-                                fill: "red",
-                                shape: "dot",
-                                text: "Stopped: " + timerremain(secs)
-                            });
-                        }
-
-                    }
-                } else {
-                    if (msg.payload.toLowerCase() === "cancel") {
-                        stopTimer(false);
-                    }
-                    if (msg.payload.toLowerCase() === "reset") {
-                        startTimer(false);
-                    }
-                     if (msg.payload.toLowerCase() === "pause") {
-                        timerPaused = !timerPaused;
-                    }
-                    if ((msg.payload.toLowerCase() === "preload")  && (secs > 0) && (!ticker)) {
-                        startTimer(true);
-                    }
-                }
-            } else {
-                if (node.config.payloadTimerStopType === 'msg') {
-                    var prop = RED.util.evaluateNodeProperty(node.config.payloadTimerStop, node.config.payloadTimerStopType, node);
-                    if (msg.hasOwnProperty(prop)) {
-                        stopMsg = {
-                            "payload": msg[prop]
-                        };
-                    } else {
-                        node.warn("Property not set correctly Msg does not have " + prop);
-                        stopMsg = {
-                            "payload": prop
-                        };
-                    }
-                }
-                if (ticker && node.config.resetWhileRunning) {
-                    endTicker();
-                    startTimer(false);
-                }
-                if (msg.payload === false || msg.payload === 0 || (msg.payload + "").toLowerCase() === "off"
-                     || (msg.payload + "").toLowerCase() === "stop" || (msg.payload + "") === "0") {
-                    stopTimer();
-                }
-                else {
-                  if (msg.payload === true || msg.payload === 1 || (msg.payload + "").toLowerCase() === "on"
-                     || (msg.payload + "").toLowerCase() === "start" || (msg.payload + "") === "1") {
-                    startTimer(false);
-                   }
-                }
-            }
-        });
-
-        node.on("close", function() {
-            if (ticker) {
-                clearInterval(ticker);
-            }
-        });
+        node.on("close", function() { endTicker(); });
     }
+
     RED.nodes.registerType("countdown", countdown);
-}
+};

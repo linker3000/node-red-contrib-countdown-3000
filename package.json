@@ -1,6 +1,6 @@
 {
   "name": "node-red-contrib-countdown-3000",
-  "version": "1.6.0",
+  "version": "2.0.0",
   "description": "A countdown that supports dynamic setting of (future) run time and stopping with or without payload output",
   "main": "countdown.js",
   "scripts": {},
@@ -15,6 +15,7 @@
   "author": "Linker3000",
   "license": "MIT",
   "node-red": {
+    "version": ">=2.0.0",
     "nodes": {
       "countdown": "countdown.js"
     }
@@ -24,13 +25,13 @@
     "url": "git+https://github.com/linker3000/node-red-contrib-countdown-3000.git"
   },
   "homepage": "https://github.com/linker3000/node-red-contrib-countdown-3000#readme",
-  "dependencies": {
-    "is-number": "^7.0.0"
-  },
   "bugs": {
     "url": "https://github.com/linker3000/node-red-contrib-countdown-3000/issues"
   },
   "directories": {
     "example": "examples"
+  },
+  "engines": {
+    "node": ">=14"
   }
 }

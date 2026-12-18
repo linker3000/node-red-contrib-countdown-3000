@@ -1,0 +1,3381 @@
+[
+  {
+    "id": "cd3k_tab",
+    "type": "tab",
+    "label": "Countdown-3000 tests",
+    "info": "Test injects for node-red-contrib-countdown-3000 2.0.0.\nEach group has its own countdown node configured for that test.\nInject names say what should happen; open the Debug sidebar (filter 'current flow').",
+    "disabled": false
+  },
+  {
+    "id": "cd3k_grp_001",
+    "type": "group",
+    "z": "cd3k_tab",
+    "name": "A. Basic commands (10 s, default settings)",
+    "style": {
+      "label": true,
+      "fill": "#e3f3d3",
+      "fill-opacity": "0.25"
+    },
+    "nodes": [
+      "cd3k_cmt_003",
+      "cd3k_cmt_004",
+      "cd3k_inj_005",
+      "cd3k_inj_006",
+      "cd3k_inj_007",
+      "cd3k_inj_008",
+      "cd3k_inj_009",
+      "cd3k_cmt_010",
+      "cd3k_inj_011",
+      "cd3k_inj_012",
+      "cd3k_inj_013",
+      "cd3k_inj_014",
+      "cd3k_inj_015",
+      "cd3k_cmt_016",
+      "cd3k_inj_017",
+      "cd3k_cmt_018",
+      "cd3k_inj_019",
+      "cd3k_inj_020",
+      "cd3k_inj_021",
+      "cd3k_inj_022",
+      "cd3k_cmt_023",
+      "cd3k_inj_024",
+      "cd3k_inj_025",
+      "cd3k_inj_026",
+      "cd3k_inj_027",
+      "cd3k_inj_028",
+      "cd3k_inj_029",
+      "cd3k_inj_030",
+      "cd3k_inj_031",
+      "cd3k_inj_032",
+      "cd3k_inj_033",
+      "cd3k_cmt_034",
+      "cd3k_inj_035",
+      "cd3k_inj_036",
+      "cd3k_inj_037",
+      "cd3k_inj_038",
+      "cd3k_cd_041",
+      "cd3k_dbg_039",
+      "cd3k_dbg_040"
+    ],
+    "x": 34,
+    "y": 40,
+    "w": 1000,
+    "h": 1490
+  },
+  {
+    "id": "cd3k_cmt_003",
+    "type": "comment",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_001",
+    "name": "A. Basic commands (10 s, default settings)",
+    "info": "Defaults: 10 s, Timer On = true, Timer Off = false, no topic.\nO2 shows '10 sec' straight away, then counts down once a second; last message is '0 sec' with cancelled/cancled false.",
+    "x": 220,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "cd3k_cmt_004",
+    "type": "comment",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_001",
+    "name": "Start commands: (re)start at 10 s, O1 = true",
+    "info": "",
+    "x": 220,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "cd3k_inj_005",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "start: true",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 160,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "true",
+    "payloadType": "bool",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_inj_006",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "start: 1 (number)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 200,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "1",
+    "payloadType": "num",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_inj_007",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "start: \"1\" (string)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 240,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "1",
+    "payloadType": "str",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_inj_008",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "start: \"on\"",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 280,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "on",
+    "payloadType": "str",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_inj_009",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "start: \"START\" (case)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 320,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "START",
+    "payloadType": "str",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_cmt_010",
+    "type": "comment",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_001",
+    "name": "Stop commands: O1 = false, O2 '0 sec' (sent even if idle)",
+    "info": "",
+    "x": 220,
+    "y": 360,
+    "wires": []
+  },
+  {
+    "id": "cd3k_inj_011",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "stop: false",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 400,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "false",
+    "payloadType": "bool",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_inj_012",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "stop: 0 (number)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 440,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "0",
+    "payloadType": "num",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_inj_013",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "stop: \"0\" (string)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 480,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "0",
+    "payloadType": "str",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_inj_014",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "stop: \"Off\" (case)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 520,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "Off",
+    "payloadType": "str",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_inj_015",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "stop: \"stop\"",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 560,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "stop",
+    "payloadType": "str",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_cmt_016",
+    "type": "comment",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_001",
+    "name": "Other payloads: ignored (restart-while-running is off)",
+    "info": "",
+    "x": 220,
+    "y": 600,
+    "wires": []
+  },
+  {
+    "id": "cd3k_inj_017",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "other: \"hello\" -> ignored",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 640,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "hello",
+    "payloadType": "str",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_cmt_018",
+    "type": "comment",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_001",
+    "name": "Control: cancel / reset / pause / preload",
+    "info": "",
+    "x": 220,
+    "y": 680,
+    "wires": []
+  },
+  {
+    "id": "cd3k_inj_019",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "cancel -> no O1, O2 cancelled:true",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 720,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "cancel",
+    "payloadType": "str",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_inj_020",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "reset -> restart at 10",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 760,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "reset",
+    "payloadType": "str",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_inj_021",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "pause -> toggle (ignored if stopped)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 800,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "pause",
+    "payloadType": "str",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_inj_022",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "preload -> start at last set value (only if stopped)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 840,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "preload",
+    "payloadType": "str",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_cmt_023",
+    "type": "comment",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_001",
+    "name": "Control: set / adjust time",
+    "info": "",
+    "x": 220,
+    "y": 880,
+    "wires": []
+  },
+  {
+    "id": "cd3k_inj_024",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "set 20 (number)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 920,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "20",
+    "payloadType": "num",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_inj_025",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "set \"20\" (string)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 960,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "20",
+    "payloadType": "str",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_inj_026",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "set 0 -> stops if running",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 1000,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "0",
+    "payloadType": "num",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_inj_027",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "add \"+5\"",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 1040,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "+5",
+    "payloadType": "str",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_inj_028",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "subtract \"-5\"",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 1080,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "-5",
+    "payloadType": "str",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_inj_029",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "subtract -3 (number)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 1120,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "-3",
+    "payloadType": "num",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_inj_030",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "add 12.5 -> +12",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 1160,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "12.5",
+    "payloadType": "num",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_inj_031",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "subtract \"-3.9\" -> -3",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 1200,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "-3.9",
+    "payloadType": "str",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_inj_032",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "subtract \"-99\" -> stops if running",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 1240,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "-99",
+    "payloadType": "str",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_inj_033",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "number +12 -> SETS 12 (not add)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 1280,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "+12",
+    "payloadType": "num",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_cmt_034",
+    "type": "comment",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_001",
+    "name": "Control: invalid payloads, all ignored",
+    "info": "",
+    "x": 220,
+    "y": 1320,
+    "wires": []
+  },
+  {
+    "id": "cd3k_inj_035",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "control true -> ignored",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 1360,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "true",
+    "payloadType": "bool",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_inj_036",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "control \"start\" -> ignored",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 1400,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "start",
+    "payloadType": "str",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_inj_037",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "control \"abc\" -> ignored",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 1440,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "abc",
+    "payloadType": "str",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_inj_038",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "control \"\" (empty) -> ignored",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 1480,
+    "wires": [
+      [
+        "cd3k_cd_041"
+      ]
+    ],
+    "payload": "",
+    "payloadType": "str",
+    "g": "cd3k_grp_001"
+  },
+  {
+    "id": "cd3k_cd_041",
+    "type": "countdown",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_001",
+    "name": "A countdown",
+    "x": 560,
+    "y": 820,
+    "wires": [
+      [
+        "cd3k_dbg_039"
+      ],
+      [
+        "cd3k_dbg_040"
+      ]
+    ],
+    "topic": "",
+    "payloadTimerStart": "true",
+    "payloadTimerStartType": "bool",
+    "payloadTimerStop": "false",
+    "payloadTimerStopType": "bool",
+    "timer": "10",
+    "resetWhileRunning": false,
+    "setTimeToNewWhileRunning": true,
+    "startCountdownOnControlMessage": false,
+    "startUsesSetValue": false,
+    "minuteCounter": false
+  },
+  {
+    "id": "cd3k_dbg_039",
+    "type": "debug",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_001",
+    "name": "A countdown O1 start/stop",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 820,
+    "y": 790,
+    "wires": []
+  },
+  {
+    "id": "cd3k_dbg_040",
+    "type": "debug",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_001",
+    "name": "A countdown O2 remaining",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 820,
+    "y": 850,
+    "wires": []
+  },
+  {
+    "id": "cd3k_grp_042",
+    "type": "group",
+    "z": "cd3k_tab",
+    "name": "B. Restart while running ON",
+    "style": {
+      "label": true,
+      "fill": "#ffefbf",
+      "fill-opacity": "0.25"
+    },
+    "nodes": [
+      "cd3k_cmt_044",
+      "cd3k_inj_045",
+      "cd3k_inj_046",
+      "cd3k_inj_047",
+      "cd3k_inj_048",
+      "cd3k_inj_049",
+      "cd3k_cd_052",
+      "cd3k_dbg_050",
+      "cd3k_dbg_051"
+    ],
+    "x": 34,
+    "y": 1570,
+    "w": 1000,
+    "h": 290
+  },
+  {
+    "id": "cd3k_cmt_044",
+    "type": "comment",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_042",
+    "name": "B. Restart while running ON",
+    "info": "Restart countdown if message is received while running: ticked. 10 s.\nAny non-control message restarts a running count. Stop sends only false on O1 (1.6 sent a stray true first).",
+    "x": 220,
+    "y": 1610,
+    "wires": []
+  },
+  {
+    "id": "cd3k_inj_045",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "start: true",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 1650,
+    "wires": [
+      [
+        "cd3k_cd_052"
+      ]
+    ],
+    "payload": "true",
+    "payloadType": "bool",
+    "g": "cd3k_grp_042"
+  },
+  {
+    "id": "cd3k_inj_046",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "\"hello\" while running -> restart at 10",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 1690,
+    "wires": [
+      [
+        "cd3k_cd_052"
+      ]
+    ],
+    "payload": "hello",
+    "payloadType": "str",
+    "g": "cd3k_grp_042"
+  },
+  {
+    "id": "cd3k_inj_047",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "\"hello\" while stopped -> ignored",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 1730,
+    "wires": [
+      [
+        "cd3k_cd_052"
+      ]
+    ],
+    "payload": "hello",
+    "payloadType": "str",
+    "g": "cd3k_grp_042"
+  },
+  {
+    "id": "cd3k_inj_048",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "stop while running -> only O1 false (1.6 sent true then false)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 1770,
+    "wires": [
+      [
+        "cd3k_cd_052"
+      ]
+    ],
+    "payload": "stop",
+    "payloadType": "str",
+    "g": "cd3k_grp_042"
+  },
+  {
+    "id": "cd3k_inj_049",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "pause (control)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 1810,
+    "wires": [
+      [
+        "cd3k_cd_052"
+      ]
+    ],
+    "payload": "pause",
+    "payloadType": "str",
+    "g": "cd3k_grp_042"
+  },
+  {
+    "id": "cd3k_cd_052",
+    "type": "countdown",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_042",
+    "name": "B countdown",
+    "x": 560,
+    "y": 1750,
+    "wires": [
+      [
+        "cd3k_dbg_050"
+      ],
+      [
+        "cd3k_dbg_051"
+      ]
+    ],
+    "topic": "",
+    "payloadTimerStart": "true",
+    "payloadTimerStartType": "bool",
+    "payloadTimerStop": "false",
+    "payloadTimerStopType": "bool",
+    "timer": "10",
+    "resetWhileRunning": true,
+    "setTimeToNewWhileRunning": true,
+    "startCountdownOnControlMessage": false,
+    "startUsesSetValue": false,
+    "minuteCounter": false
+  },
+  {
+    "id": "cd3k_dbg_050",
+    "type": "debug",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_042",
+    "name": "B countdown O1 start/stop",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 820,
+    "y": 1720,
+    "wires": []
+  },
+  {
+    "id": "cd3k_dbg_051",
+    "type": "debug",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_042",
+    "name": "B countdown O2 remaining",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 820,
+    "y": 1780,
+    "wires": []
+  },
+  {
+    "id": "cd3k_grp_053",
+    "type": "group",
+    "z": "cd3k_tab",
+    "name": "C. Start on control ON, set-while-running OFF",
+    "style": {
+      "label": true,
+      "fill": "#dbe8f9",
+      "fill-opacity": "0.25"
+    },
+    "nodes": [
+      "cd3k_cmt_055",
+      "cd3k_inj_056",
+      "cd3k_inj_057",
+      "cd3k_inj_058",
+      "cd3k_inj_059",
+      "cd3k_inj_060",
+      "cd3k_inj_061",
+      "cd3k_inj_062",
+      "cd3k_cd_065",
+      "cd3k_dbg_063",
+      "cd3k_dbg_064"
+    ],
+    "x": 34,
+    "y": 1900,
+    "w": 1000,
+    "h": 370
+  },
+  {
+    "id": "cd3k_cmt_055",
+    "type": "comment",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_053",
+    "name": "C. Start on control ON, set-while-running OFF",
+    "info": "Start countdown if control message is received while not running: ticked.\nSet time to new duration if control message is received while running: UNticked. 10 s.\nControl values while running are ignored but remembered for preload.",
+    "x": 220,
+    "y": 1940,
+    "wires": []
+  },
+  {
+    "id": "cd3k_inj_056",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "set 15 while stopped -> starts at 15",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 1980,
+    "wires": [
+      [
+        "cd3k_cd_065"
+      ]
+    ],
+    "payload": "15",
+    "payloadType": "num",
+    "g": "cd3k_grp_053"
+  },
+  {
+    "id": "cd3k_inj_057",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "\"+3\" (when stopped) -> starts at last set +3",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 2020,
+    "wires": [
+      [
+        "cd3k_cd_065"
+      ]
+    ],
+    "payload": "+3",
+    "payloadType": "str",
+    "g": "cd3k_grp_053"
+  },
+  {
+    "id": "cd3k_inj_058",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "set 30 while running -> ignored, stored",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 2060,
+    "wires": [
+      [
+        "cd3k_cd_065"
+      ]
+    ],
+    "payload": "30",
+    "payloadType": "num",
+    "g": "cd3k_grp_053"
+  },
+  {
+    "id": "cd3k_inj_059",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "cancel",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 2100,
+    "wires": [
+      [
+        "cd3k_cd_065"
+      ]
+    ],
+    "payload": "cancel",
+    "payloadType": "str",
+    "g": "cd3k_grp_053"
+  },
+  {
+    "id": "cd3k_inj_060",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "preload -> starts at 30 (last set)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 2140,
+    "wires": [
+      [
+        "cd3k_cd_065"
+      ]
+    ],
+    "payload": "preload",
+    "payloadType": "str",
+    "g": "cd3k_grp_053"
+  },
+  {
+    "id": "cd3k_inj_061",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "preload again after it ends -> 30 again",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 2180,
+    "wires": [
+      [
+        "cd3k_cd_065"
+      ]
+    ],
+    "payload": "preload",
+    "payloadType": "str",
+    "g": "cd3k_grp_053"
+  },
+  {
+    "id": "cd3k_inj_062",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "start: true -> configured 10",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 2220,
+    "wires": [
+      [
+        "cd3k_cd_065"
+      ]
+    ],
+    "payload": "true",
+    "payloadType": "bool",
+    "g": "cd3k_grp_053"
+  },
+  {
+    "id": "cd3k_cd_065",
+    "type": "countdown",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_053",
+    "name": "C countdown",
+    "x": 560,
+    "y": 2120,
+    "wires": [
+      [
+        "cd3k_dbg_063"
+      ],
+      [
+        "cd3k_dbg_064"
+      ]
+    ],
+    "topic": "",
+    "payloadTimerStart": "true",
+    "payloadTimerStartType": "bool",
+    "payloadTimerStop": "false",
+    "payloadTimerStopType": "bool",
+    "timer": "10",
+    "resetWhileRunning": false,
+    "setTimeToNewWhileRunning": false,
+    "startCountdownOnControlMessage": true,
+    "startUsesSetValue": false,
+    "minuteCounter": false
+  },
+  {
+    "id": "cd3k_dbg_063",
+    "type": "debug",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_053",
+    "name": "C countdown O1 start/stop",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 820,
+    "y": 2090,
+    "wires": []
+  },
+  {
+    "id": "cd3k_dbg_064",
+    "type": "debug",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_053",
+    "name": "C countdown O2 remaining",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 820,
+    "y": 2150,
+    "wires": []
+  },
+  {
+    "id": "cd3k_grp_066",
+    "type": "group",
+    "z": "cd3k_tab",
+    "name": "D. Minutes mode (2 min)",
+    "style": {
+      "label": true,
+      "fill": "#f3dbf9",
+      "fill-opacity": "0.25"
+    },
+    "nodes": [
+      "cd3k_cmt_068",
+      "cd3k_inj_069",
+      "cd3k_inj_070",
+      "cd3k_inj_071",
+      "cd3k_inj_072",
+      "cd3k_inj_073",
+      "cd3k_inj_074",
+      "cd3k_cd_077",
+      "cd3k_dbg_075",
+      "cd3k_dbg_076"
+    ],
+    "x": 34,
+    "y": 2310,
+    "w": 1000,
+    "h": 330
+  },
+  {
+    "id": "cd3k_cmt_068",
+    "type": "comment",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_066",
+    "name": "D. Minutes mode (2 min)",
+    "info": "Counter is in Minutes: ticked. Countdown = 2.\nO2 shows M:SS min; control values are minutes.",
+    "x": 220,
+    "y": 2350,
+    "wires": []
+  },
+  {
+    "id": "cd3k_inj_069",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "start: true -> 2:00 min",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 2390,
+    "wires": [
+      [
+        "cd3k_cd_077"
+      ]
+    ],
+    "payload": "true",
+    "payloadType": "bool",
+    "g": "cd3k_grp_066"
+  },
+  {
+    "id": "cd3k_inj_070",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "add \"+1\" -> +1 minute",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 2430,
+    "wires": [
+      [
+        "cd3k_cd_077"
+      ]
+    ],
+    "payload": "+1",
+    "payloadType": "str",
+    "g": "cd3k_grp_066"
+  },
+  {
+    "id": "cd3k_inj_071",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "subtract -1 -> -1 minute",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 2470,
+    "wires": [
+      [
+        "cd3k_cd_077"
+      ]
+    ],
+    "payload": "-1",
+    "payloadType": "num",
+    "g": "cd3k_grp_066"
+  },
+  {
+    "id": "cd3k_inj_072",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "set 5 -> 5:00 min",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 2510,
+    "wires": [
+      [
+        "cd3k_cd_077"
+      ]
+    ],
+    "payload": "5",
+    "payloadType": "num",
+    "g": "cd3k_grp_066"
+  },
+  {
+    "id": "cd3k_inj_073",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "pause / resume",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 2550,
+    "wires": [
+      [
+        "cd3k_cd_077"
+      ]
+    ],
+    "payload": "pause",
+    "payloadType": "str",
+    "g": "cd3k_grp_066"
+  },
+  {
+    "id": "cd3k_inj_074",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "stop",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 2590,
+    "wires": [
+      [
+        "cd3k_cd_077"
+      ]
+    ],
+    "payload": "stop",
+    "payloadType": "str",
+    "g": "cd3k_grp_066"
+  },
+  {
+    "id": "cd3k_cd_077",
+    "type": "countdown",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_066",
+    "name": "D countdown",
+    "x": 560,
+    "y": 2510,
+    "wires": [
+      [
+        "cd3k_dbg_075"
+      ],
+      [
+        "cd3k_dbg_076"
+      ]
+    ],
+    "topic": "",
+    "payloadTimerStart": "true",
+    "payloadTimerStartType": "bool",
+    "payloadTimerStop": "false",
+    "payloadTimerStopType": "bool",
+    "timer": "2",
+    "resetWhileRunning": false,
+    "setTimeToNewWhileRunning": true,
+    "startCountdownOnControlMessage": false,
+    "startUsesSetValue": false,
+    "minuteCounter": true
+  },
+  {
+    "id": "cd3k_dbg_075",
+    "type": "debug",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_066",
+    "name": "D countdown O1 start/stop",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 820,
+    "y": 2480,
+    "wires": []
+  },
+  {
+    "id": "cd3k_dbg_076",
+    "type": "debug",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_066",
+    "name": "D countdown O2 remaining",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 820,
+    "y": 2540,
+    "wires": []
+  },
+  {
+    "id": "cd3k_grp_078",
+    "type": "group",
+    "z": "cd3k_tab",
+    "name": "E. Topic template pool/{{topic}}/timer",
+    "style": {
+      "label": true,
+      "fill": "#fde2d4",
+      "fill-opacity": "0.25"
+    },
+    "nodes": [
+      "cd3k_cmt_080",
+      "cd3k_inj_081",
+      "cd3k_inj_082",
+      "cd3k_inj_083",
+      "cd3k_inj_084",
+      "cd3k_inj_085",
+      "cd3k_cd_088",
+      "cd3k_dbg_086",
+      "cd3k_dbg_087"
+    ],
+    "x": 34,
+    "y": 2680,
+    "w": 1000,
+    "h": 290
+  },
+  {
+    "id": "cd3k_cmt_080",
+    "type": "comment",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_078",
+    "name": "E. Topic template pool/{{topic}}/timer",
+    "info": "Topic: pool/{{topic}}/timer. 10 s.\nBoth outputs carry the topic. Uses the topic of the most recent non-control message.\nTopic a/b must come out as pool/a/b/timer (no &#x2F; escaping).",
+    "x": 220,
+    "y": 2720,
+    "wires": []
+  },
+  {
+    "id": "cd3k_inj_081",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "start, topic pump -> pool/pump/timer",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "pump",
+    "x": 220,
+    "y": 2760,
+    "wires": [
+      [
+        "cd3k_cd_088"
+      ]
+    ],
+    "payload": "true",
+    "payloadType": "bool",
+    "g": "cd3k_grp_078"
+  },
+  {
+    "id": "cd3k_inj_082",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "start, topic a/b -> pool/a/b/timer",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "a/b",
+    "x": 220,
+    "y": 2800,
+    "wires": [
+      [
+        "cd3k_cd_088"
+      ]
+    ],
+    "payload": "true",
+    "payloadType": "bool",
+    "g": "cd3k_grp_078"
+  },
+  {
+    "id": "cd3k_inj_083",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "start, empty topic -> pool//timer",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 2840,
+    "wires": [
+      [
+        "cd3k_cd_088"
+      ]
+    ],
+    "payload": "true",
+    "payloadType": "bool",
+    "g": "cd3k_grp_078"
+  },
+  {
+    "id": "cd3k_inj_084",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "stop, topic other -> stop msg pool/other/timer",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "other",
+    "x": 220,
+    "y": 2880,
+    "wires": [
+      [
+        "cd3k_cd_088"
+      ]
+    ],
+    "payload": "stop",
+    "payloadType": "str",
+    "g": "cd3k_grp_078"
+  },
+  {
+    "id": "cd3k_inj_085",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "control +5 -> topic unchanged",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 2920,
+    "wires": [
+      [
+        "cd3k_cd_088"
+      ]
+    ],
+    "payload": "+5",
+    "payloadType": "str",
+    "g": "cd3k_grp_078"
+  },
+  {
+    "id": "cd3k_cd_088",
+    "type": "countdown",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_078",
+    "name": "E countdown",
+    "x": 560,
+    "y": 2860,
+    "wires": [
+      [
+        "cd3k_dbg_086"
+      ],
+      [
+        "cd3k_dbg_087"
+      ]
+    ],
+    "topic": "pool/{{topic}}/timer",
+    "payloadTimerStart": "true",
+    "payloadTimerStartType": "bool",
+    "payloadTimerStop": "false",
+    "payloadTimerStopType": "bool",
+    "timer": "10",
+    "resetWhileRunning": false,
+    "setTimeToNewWhileRunning": true,
+    "startCountdownOnControlMessage": false,
+    "startUsesSetValue": false,
+    "minuteCounter": false
+  },
+  {
+    "id": "cd3k_dbg_086",
+    "type": "debug",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_078",
+    "name": "E countdown O1 start/stop",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 820,
+    "y": 2830,
+    "wires": []
+  },
+  {
+    "id": "cd3k_dbg_087",
+    "type": "debug",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_078",
+    "name": "E countdown O2 remaining",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 820,
+    "y": 2890,
+    "wires": []
+  },
+  {
+    "id": "cd3k_grp_089",
+    "type": "group",
+    "z": "cd3k_tab",
+    "name": "F. Topic blank: incoming topic passed through",
+    "style": {
+      "label": true,
+      "fill": "#e0e0e0",
+      "fill-opacity": "0.25"
+    },
+    "nodes": [
+      "cd3k_cmt_091",
+      "cd3k_inj_092",
+      "cd3k_inj_093",
+      "cd3k_inj_094",
+      "cd3k_cd_097",
+      "cd3k_dbg_095",
+      "cd3k_dbg_096"
+    ],
+    "x": 34,
+    "y": 3010,
+    "w": 1000,
+    "h": 210
+  },
+  {
+    "id": "cd3k_cmt_091",
+    "type": "comment",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_089",
+    "name": "F. Topic blank: incoming topic passed through",
+    "info": "Topic: blank. 10 s.\nOutputs use the incoming topic (output 2 had no topic in 1.6).",
+    "x": 220,
+    "y": 3050,
+    "wires": []
+  },
+  {
+    "id": "cd3k_inj_092",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "start, topic kitchen -> kitchen on O1 and O2",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "kitchen",
+    "x": 220,
+    "y": 3090,
+    "wires": [
+      [
+        "cd3k_cd_097"
+      ]
+    ],
+    "payload": "true",
+    "payloadType": "bool",
+    "g": "cd3k_grp_089"
+  },
+  {
+    "id": "cd3k_inj_093",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "start, empty topic -> topic \"\"",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 3130,
+    "wires": [
+      [
+        "cd3k_cd_097"
+      ]
+    ],
+    "payload": "true",
+    "payloadType": "bool",
+    "g": "cd3k_grp_089"
+  },
+  {
+    "id": "cd3k_inj_094",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "stop, topic hall -> stop msg topic hall",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "hall",
+    "x": 220,
+    "y": 3170,
+    "wires": [
+      [
+        "cd3k_cd_097"
+      ]
+    ],
+    "payload": "stop",
+    "payloadType": "str",
+    "g": "cd3k_grp_089"
+  },
+  {
+    "id": "cd3k_cd_097",
+    "type": "countdown",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_089",
+    "name": "F countdown",
+    "x": 560,
+    "y": 3150,
+    "wires": [
+      [
+        "cd3k_dbg_095"
+      ],
+      [
+        "cd3k_dbg_096"
+      ]
+    ],
+    "topic": "",
+    "payloadTimerStart": "true",
+    "payloadTimerStartType": "bool",
+    "payloadTimerStop": "false",
+    "payloadTimerStopType": "bool",
+    "timer": "10",
+    "resetWhileRunning": false,
+    "setTimeToNewWhileRunning": true,
+    "startCountdownOnControlMessage": false,
+    "startUsesSetValue": false,
+    "minuteCounter": false
+  },
+  {
+    "id": "cd3k_dbg_095",
+    "type": "debug",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_089",
+    "name": "F countdown O1 start/stop",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 820,
+    "y": 3120,
+    "wires": []
+  },
+  {
+    "id": "cd3k_dbg_096",
+    "type": "debug",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_089",
+    "name": "F countdown O2 remaining",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 820,
+    "y": 3180,
+    "wires": []
+  },
+  {
+    "id": "cd3k_grp_098",
+    "type": "group",
+    "z": "cd3k_tab",
+    "name": "G. Timer Off payload from msg.info.reason (deploy fresh first)",
+    "style": {
+      "label": true,
+      "fill": "#d4f3ef",
+      "fill-opacity": "0.25"
+    },
+    "nodes": [
+      "cd3k_cmt_100",
+      "cd3k_inj_101",
+      "cd3k_inj_102",
+      "cd3k_inj_103",
+      "cd3k_inj_104",
+      "cd3k_cd_107",
+      "cd3k_dbg_105",
+      "cd3k_dbg_106"
+    ],
+    "x": 34,
+    "y": 3260,
+    "w": 1000,
+    "h": 250
+  },
+  {
+    "id": "cd3k_cmt_100",
+    "type": "comment",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_098",
+    "name": "G. Timer Off payload from msg.info.reason (deploy fresh first)",
+    "info": "Timer Off payload type msg., property info.reason. Restart while running ticked. 5 s.\nThe last value of msg.info.reason received is sent on stop; messages without it don't overwrite it.\nTest 1 straight after deploy: start without reason -> at end O1 = 'info.reason' + one warning.\nThen: start with reason, retrigger without -> O1 = 'door opened'.",
+    "x": 220,
+    "y": 3300,
+    "wires": []
+  },
+  {
+    "id": "cd3k_inj_101",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "1 (after deploy) start, no reason -> 'info.reason' + warning",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 3340,
+    "wires": [
+      [
+        "cd3k_cd_107"
+      ]
+    ],
+    "payload": "true",
+    "payloadType": "bool",
+    "g": "cd3k_grp_098"
+  },
+  {
+    "id": "cd3k_inj_102",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "2 start, reason 'door opened'",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      },
+      {
+        "p": "info",
+        "v": "{\"reason\":\"door opened\"}",
+        "vt": "json"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 3380,
+    "wires": [
+      [
+        "cd3k_cd_107"
+      ]
+    ],
+    "payload": "true",
+    "payloadType": "bool",
+    "g": "cd3k_grp_098"
+  },
+  {
+    "id": "cd3k_inj_103",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "3 retrigger, no reason -> still 'door opened'",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 3420,
+    "wires": [
+      [
+        "cd3k_cd_107"
+      ]
+    ],
+    "payload": "motion",
+    "payloadType": "str",
+    "g": "cd3k_grp_098"
+  },
+  {
+    "id": "cd3k_inj_104",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "4 stop, reason 'manual stop' -> O1 'manual stop'",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      },
+      {
+        "p": "info",
+        "v": "{\"reason\":\"manual stop\"}",
+        "vt": "json"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 3460,
+    "wires": [
+      [
+        "cd3k_cd_107"
+      ]
+    ],
+    "payload": "stop",
+    "payloadType": "str",
+    "g": "cd3k_grp_098"
+  },
+  {
+    "id": "cd3k_cd_107",
+    "type": "countdown",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_098",
+    "name": "G countdown",
+    "x": 560,
+    "y": 3420,
+    "wires": [
+      [
+        "cd3k_dbg_105"
+      ],
+      [
+        "cd3k_dbg_106"
+      ]
+    ],
+    "topic": "",
+    "payloadTimerStart": "true",
+    "payloadTimerStartType": "bool",
+    "payloadTimerStop": "info.reason",
+    "payloadTimerStopType": "msg",
+    "timer": "5",
+    "resetWhileRunning": true,
+    "setTimeToNewWhileRunning": true,
+    "startCountdownOnControlMessage": false,
+    "startUsesSetValue": false,
+    "minuteCounter": false
+  },
+  {
+    "id": "cd3k_dbg_105",
+    "type": "debug",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_098",
+    "name": "G countdown O1 start/stop",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 820,
+    "y": 3390,
+    "wires": []
+  },
+  {
+    "id": "cd3k_dbg_106",
+    "type": "debug",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_098",
+    "name": "G countdown O2 remaining",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 820,
+    "y": 3450,
+    "wires": []
+  },
+  {
+    "id": "cd3k_grp_108",
+    "type": "group",
+    "z": "cd3k_tab",
+    "name": "H. Timer On / Off payload = Nothing",
+    "style": {
+      "label": true,
+      "fill": "#f9f3db",
+      "fill-opacity": "0.25"
+    },
+    "nodes": [
+      "cd3k_cmt_110",
+      "cd3k_inj_111",
+      "cd3k_inj_112",
+      "cd3k_cd_115",
+      "cd3k_dbg_113",
+      "cd3k_dbg_114"
+    ],
+    "x": 34,
+    "y": 3550,
+    "w": 1000,
+    "h": 170
+  },
+  {
+    "id": "cd3k_cmt_110",
+    "type": "comment",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_108",
+    "name": "H. Timer On / Off payload = Nothing",
+    "info": "Timer On and Timer Off payloads set to Nothing. 5 s.\nO1 never sends; O2 still counts down and sends the end message.",
+    "x": 220,
+    "y": 3590,
+    "wires": []
+  },
+  {
+    "id": "cd3k_inj_111",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "start -> O1 silent, O2 counts",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 3630,
+    "wires": [
+      [
+        "cd3k_cd_115"
+      ]
+    ],
+    "payload": "true",
+    "payloadType": "bool",
+    "g": "cd3k_grp_108"
+  },
+  {
+    "id": "cd3k_inj_112",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "stop -> O1 silent, O2 '0 sec'",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 3670,
+    "wires": [
+      [
+        "cd3k_cd_115"
+      ]
+    ],
+    "payload": "stop",
+    "payloadType": "str",
+    "g": "cd3k_grp_108"
+  },
+  {
+    "id": "cd3k_cd_115",
+    "type": "countdown",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_108",
+    "name": "H countdown",
+    "x": 560,
+    "y": 3670,
+    "wires": [
+      [
+        "cd3k_dbg_113"
+      ],
+      [
+        "cd3k_dbg_114"
+      ]
+    ],
+    "topic": "",
+    "payloadTimerStart": "true",
+    "payloadTimerStartType": "nul",
+    "payloadTimerStop": "false",
+    "payloadTimerStopType": "nul",
+    "timer": "5",
+    "resetWhileRunning": false,
+    "setTimeToNewWhileRunning": true,
+    "startCountdownOnControlMessage": false,
+    "startUsesSetValue": false,
+    "minuteCounter": false
+  },
+  {
+    "id": "cd3k_dbg_113",
+    "type": "debug",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_108",
+    "name": "H countdown O1 start/stop",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 820,
+    "y": 3640,
+    "wires": []
+  },
+  {
+    "id": "cd3k_dbg_114",
+    "type": "debug",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_108",
+    "name": "H countdown O2 remaining",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 820,
+    "y": 3700,
+    "wires": []
+  },
+  {
+    "id": "cd3k_grp_116",
+    "type": "group",
+    "z": "cd3k_tab",
+    "name": "I. Typed start/stop payloads",
+    "style": {
+      "label": true,
+      "fill": "#ecdbf9",
+      "fill-opacity": "0.25"
+    },
+    "nodes": [
+      "cd3k_cmt_118",
+      "cd3k_inj_119",
+      "cd3k_inj_120",
+      "cd3k_inj_121",
+      "cd3k_cd_124",
+      "cd3k_dbg_122",
+      "cd3k_dbg_123"
+    ],
+    "x": 34,
+    "y": 3760,
+    "w": 1000,
+    "h": 210
+  },
+  {
+    "id": "cd3k_cmt_118",
+    "type": "comment",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_116",
+    "name": "I. Typed start/stop payloads",
+    "info": "Timer On payload: string 'PUMP ON'. Timer Off payload: JSON {\"state\":\"off\"}. 5 s.",
+    "x": 220,
+    "y": 3800,
+    "wires": []
+  },
+  {
+    "id": "cd3k_inj_119",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "start -> O1 'PUMP ON'",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 3840,
+    "wires": [
+      [
+        "cd3k_cd_124"
+      ]
+    ],
+    "payload": "true",
+    "payloadType": "bool",
+    "g": "cd3k_grp_116"
+  },
+  {
+    "id": "cd3k_inj_120",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "cancel -> O1 silent",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 3880,
+    "wires": [
+      [
+        "cd3k_cd_124"
+      ]
+    ],
+    "payload": "cancel",
+    "payloadType": "str",
+    "g": "cd3k_grp_116"
+  },
+  {
+    "id": "cd3k_inj_121",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "stop -> O1 {state:off}",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 3920,
+    "wires": [
+      [
+        "cd3k_cd_124"
+      ]
+    ],
+    "payload": "stop",
+    "payloadType": "str",
+    "g": "cd3k_grp_116"
+  },
+  {
+    "id": "cd3k_cd_124",
+    "type": "countdown",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_116",
+    "name": "I countdown",
+    "x": 560,
+    "y": 3900,
+    "wires": [
+      [
+        "cd3k_dbg_122"
+      ],
+      [
+        "cd3k_dbg_123"
+      ]
+    ],
+    "topic": "",
+    "payloadTimerStart": "PUMP ON",
+    "payloadTimerStartType": "str",
+    "payloadTimerStop": "{\"state\":\"off\"}",
+    "payloadTimerStopType": "json",
+    "timer": "5",
+    "resetWhileRunning": false,
+    "setTimeToNewWhileRunning": true,
+    "startCountdownOnControlMessage": false,
+    "startUsesSetValue": false,
+    "minuteCounter": false
+  },
+  {
+    "id": "cd3k_dbg_122",
+    "type": "debug",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_116",
+    "name": "I countdown O1 start/stop",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 820,
+    "y": 3870,
+    "wires": []
+  },
+  {
+    "id": "cd3k_dbg_123",
+    "type": "debug",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_116",
+    "name": "I countdown O2 remaining",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 820,
+    "y": 3930,
+    "wires": []
+  },
+  {
+    "id": "cd3k_grp_125",
+    "type": "group",
+    "z": "cd3k_tab",
+    "name": "J. Start and restart use the last set value",
+    "style": {
+      "label": true,
+      "fill": "#d9f2e6",
+      "fill-opacity": "0.25"
+    },
+    "nodes": [
+      "cd3k_cmt_127",
+      "cd3k_cmt_128",
+      "cd3k_inj_129",
+      "cd3k_inj_130",
+      "cd3k_inj_131",
+      "cd3k_inj_132",
+      "cd3k_inj_133",
+      "cd3k_inj_134",
+      "cd3k_cmt_135",
+      "cd3k_inj_136",
+      "cd3k_inj_137",
+      "cd3k_cmt_138",
+      "cd3k_inj_139",
+      "cd3k_inj_140",
+      "cd3k_cd_143",
+      "cd3k_dbg_141",
+      "cd3k_dbg_142"
+    ],
+    "x": 34,
+    "y": 4010,
+    "w": 1000,
+    "h": 610
+  },
+  {
+    "id": "cd3k_cmt_127",
+    "type": "comment",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_125",
+    "name": "J. Start and restart use the last set value",
+    "info": "Start and restart use the last set value: ticked. Restart while running: ticked. Countdown 10 s.\nStart commands and restarts use the last value set by a control message; reset still uses the configured 10 s.\nNote: a relative change sent while running also updates the set value.",
+    "x": 220,
+    "y": 4050,
+    "wires": []
+  },
+  {
+    "id": "cd3k_cmt_128",
+    "type": "comment",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_125",
+    "name": "Build up a value while stopped, then start",
+    "info": "",
+    "x": 220,
+    "y": 4090,
+    "wires": []
+  },
+  {
+    "id": "cd3k_inj_129",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "set 20 (when stopped) -> status 'Stopped: 20 sec'",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 4130,
+    "wires": [
+      [
+        "cd3k_cd_143"
+      ]
+    ],
+    "payload": "20",
+    "payloadType": "num",
+    "g": "cd3k_grp_125"
+  },
+  {
+    "id": "cd3k_inj_130",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "add \"+5\" (when stopped) -> stored +5",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 4170,
+    "wires": [
+      [
+        "cd3k_cd_143"
+      ]
+    ],
+    "payload": "+5",
+    "payloadType": "str",
+    "g": "cd3k_grp_125"
+  },
+  {
+    "id": "cd3k_inj_131",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "start: true -> runs from the set value",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 4210,
+    "wires": [
+      [
+        "cd3k_cd_143"
+      ]
+    ],
+    "payload": "true",
+    "payloadType": "bool",
+    "g": "cd3k_grp_125"
+  },
+  {
+    "id": "cd3k_inj_132",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "\"hello\" while running -> restart from the set value",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 4250,
+    "wires": [
+      [
+        "cd3k_cd_143"
+      ]
+    ],
+    "payload": "hello",
+    "payloadType": "str",
+    "g": "cd3k_grp_125"
+  },
+  {
+    "id": "cd3k_inj_133",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "reset -> restart from configured 10",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 4290,
+    "wires": [
+      [
+        "cd3k_cd_143"
+      ]
+    ],
+    "payload": "reset",
+    "payloadType": "str",
+    "g": "cd3k_grp_125"
+  },
+  {
+    "id": "cd3k_inj_134",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "stop",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 4330,
+    "wires": [
+      [
+        "cd3k_cd_143"
+      ]
+    ],
+    "payload": "stop",
+    "payloadType": "str",
+    "g": "cd3k_grp_125"
+  },
+  {
+    "id": "cd3k_cmt_135",
+    "type": "comment",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_125",
+    "name": "Set value 0 falls back to the configured value",
+    "info": "",
+    "x": 220,
+    "y": 4370,
+    "wires": []
+  },
+  {
+    "id": "cd3k_inj_136",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "set 0 (when stopped)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 4410,
+    "wires": [
+      [
+        "cd3k_cd_143"
+      ]
+    ],
+    "payload": "0",
+    "payloadType": "num",
+    "g": "cd3k_grp_125"
+  },
+  {
+    "id": "cd3k_inj_137",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "start: true -> runs from configured 10",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 4450,
+    "wires": [
+      [
+        "cd3k_cd_143"
+      ]
+    ],
+    "payload": "true",
+    "payloadType": "bool",
+    "g": "cd3k_grp_125"
+  },
+  {
+    "id": "cd3k_cmt_138",
+    "type": "comment",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_125",
+    "name": "Catch: a change while running updates the set value",
+    "info": "",
+    "x": 220,
+    "y": 4490,
+    "wires": []
+  },
+  {
+    "id": "cd3k_inj_139",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "add \"+5\" while running -> remaining +5 is stored",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "control",
+    "x": 220,
+    "y": 4530,
+    "wires": [
+      [
+        "cd3k_cd_143"
+      ]
+    ],
+    "payload": "+5",
+    "payloadType": "str",
+    "g": "cd3k_grp_125"
+  },
+  {
+    "id": "cd3k_inj_140",
+    "type": "inject",
+    "z": "cd3k_tab",
+    "name": "stop, then press start above -> runs from that stored value",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 220,
+    "y": 4570,
+    "wires": [
+      [
+        "cd3k_cd_143"
+      ]
+    ],
+    "payload": "stop",
+    "payloadType": "str",
+    "g": "cd3k_grp_125"
+  },
+  {
+    "id": "cd3k_cd_143",
+    "type": "countdown",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_125",
+    "name": "J countdown",
+    "x": 560,
+    "y": 4350,
+    "wires": [
+      [
+        "cd3k_dbg_141"
+      ],
+      [
+        "cd3k_dbg_142"
+      ]
+    ],
+    "topic": "",
+    "payloadTimerStart": "true",
+    "payloadTimerStartType": "bool",
+    "payloadTimerStop": "false",
+    "payloadTimerStopType": "bool",
+    "timer": "10",
+    "resetWhileRunning": true,
+    "setTimeToNewWhileRunning": true,
+    "startCountdownOnControlMessage": false,
+    "startUsesSetValue": true,
+    "minuteCounter": false
+  },
+  {
+    "id": "cd3k_dbg_141",
+    "type": "debug",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_125",
+    "name": "J countdown O1 start/stop",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 820,
+    "y": 4320,
+    "wires": []
+  },
+  {
+    "id": "cd3k_dbg_142",
+    "type": "debug",
+    "z": "cd3k_tab",
+    "g": "cd3k_grp_125",
+    "name": "J countdown O2 remaining",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 820,
+    "y": 4380,
+    "wires": []
+  }
+]
