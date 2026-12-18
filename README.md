@@ -52,6 +52,8 @@ Requires Node-RED 2.0 or later.
 
 ## Node configuration
 
+![Countdown-3000 node settings](images/node-settings.png)
+
 | Setting | Meaning |
 |---|---|
 | **Topic** | Optional. Topic to put on output messages. `{{topic}}` is replaced by the topic of the incoming message. Leave blank to pass the incoming topic straight through. |
