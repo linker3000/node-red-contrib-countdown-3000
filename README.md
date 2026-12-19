@@ -2,7 +2,7 @@
 
 **Version 2.0.0** · A countdown timer node for Node-RED with start, stop, pause, preload and live adjustment of the remaining time.
 
-![Countdown-3000 node settings](images/flow-basic.png)
+![Countdown-3000 in a basic flow](images/flow-basic.png)
 
 
 Based on [node-red-contrib-countdown-2](https://github.com/marc-gist/node-red-contrib-countdown) by Marc, with bug fixes and enhancements by linker3000 (Nigel Kendrick). MIT licence. Provided as is, with no warranty: use at your own risk and test it for your own use case (see [Disclaimer](#disclaimer)).
@@ -46,6 +46,8 @@ Most flows work unchanged. Check your flow if it relies on any of the following:
 ## Installation
 
 Requires Node-RED 2.0 or later.
+
+> **Version 2.0.0 is currently a test release.** Until it becomes the current version, the palette manager and a plain `npm install` still give you 1.6.0. To install 2.0.0, run `npm install node-red-contrib-countdown-3000@next` in your Node-RED user folder (usually `~/.node-red`), then restart Node-RED. To go back, run `npm install node-red-contrib-countdown-3000@1.6.0`.
 
 - **Node-RED palette:** *Menu → Manage palette → Install*, search for `node-red-contrib-countdown-3000`.
 - **Shell:** in your Node-RED user folder (usually `~/.node-red`) run
